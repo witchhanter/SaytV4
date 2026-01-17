@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#e73c7e">
+    <title>Регистрация | Liquid Glass</title>
+    
+    <!-- Подключаем глобальные стили -->
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/style_register.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Preload -->
+    <link rel="preload" href="../js/theme.js" as="script">
+    <link rel="preload" href="../js/animations.js" as="script">
+    <link rel="preload" href="../js/auth.js" as="script">
+</head>
+<body class="register-page">
+    <!-- Декоративные элементы -->
+    <div class="bubbles">
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+    </div>
+    
+    <!-- Основной контейнер -->
+    <main class="container">
+        <div class="register-form-container glass-container fade-in">
+            <!-- Заголовок -->
+            <header class="form-header">
+                <div class="logo">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <h1 class="form-title">Создать аккаунт</h1>
+                <p class="form-subtitle">Заполните форму для регистрации</p>
+            </header>
+            
+            <!-- Форма регистрации -->
+            <form id="registerForm" class="register-form">
+                <!-- Имя -->
+                <div class="form-group">
+                    <label for="registerName" class="form-label">
+                        <i class="fas fa-user"></i>
+                        Ваше имя
+                    </label>
+                    <input 
+                        type="text" 
+                        id="registerName" 
+                        class="form-input" 
+                        placeholder="Иван Иванов" 
+                        required
+                        autocomplete="name"
+                        autofocus
+                    >
+                </div>
+                
+                <!-- Email -->
+                <div class="form-group">
+                    <label for="registerEmail" class="form-label">
+                        <i class="fas fa-envelope"></i>
+                        Email адрес
+                    </label>
+                    <input 
+                        type="email" 
+                        id="registerEmail" 
+                        class="form-input" 
+                        placeholder="example@email.com" 
+                        required
+                        autocomplete="email"
+                    >
+                </div>
+                
+                <!-- Пароль -->
+                <div class="form-group">
+                    <label for="registerPassword" class="form-label">
+                        <i class="fas fa-lock"></i>
+                        Пароль
+                    </label>
+                    <div class="password-input-wrapper">
+                        <input 
+                            type="password" 
+                            id="registerPassword" 
+                            class="form-input" 
+                            placeholder="Придумайте пароль" 
+                            required
+                            autocomplete="new-password"
+                        >
+                        <button type="button" class="toggle-password" data-target="registerPassword" aria-label="Показать пароль">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="password-hints">
+                        <p class="hint-title">
+                            <i class="fas fa-info-circle"></i>
+                            Пароль должен содержать:
+                        </p>
+                        <ul class="hint-list">
+                            <li class="hint-item" data-rule="length">✓ Не менее 6 символов</li>
+                            <li class="hint-item" data-rule="uppercase">✓ Хотя бы одну заглавную букву</li>
+                            <li class="hint-item" data-rule="number">✓ Хотя бы одну цифру</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Подтверждение пароля -->
+                <div class="form-group">
+                    <label for="confirmPassword" class="form-label">
+                        <i class="fas fa-lock"></i>
+                        Подтверждение пароля
+                    </label>
+                    <div class="password-input-wrapper">
+                        <input 
+                            type="password" 
+                            id="confirmPassword" 
+                            class="form-input" 
+                            placeholder="Повторите пароль" 
+                            required
+                            autocomplete="new-password"
+                        >
+                        <button type="button" class="toggle-password" data-target="confirmPassword" aria-label="Показать пароль">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="password-match" id="passwordMatch">
+                        <i class="fas fa-times"></i>
+                        <span>Пароли не совпадают</span>
+                    </div>
+                </div>
+                
+                <!-- Соглашение -->
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="agreeTerms" required>
+                        <span class="checkmark"></span>
+                        <span class="checkbox-text">
+                            Я соглашаюсь с 
+                            <a href="#" class="terms-link">Условиями использования</a>
+                            и 
+                            <a href="#" class="terms-link">Политикой конфиденциальности</a>
+                        </span>
+                    </label>
+                </div>
+                
+                <!-- Кнопка регистрации -->
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary submit-btn" id="registerSubmit">
+                        <span>Зарегистрироваться</span>
+                        <i class="fas fa-user-plus submit-icon"></i>
+                    </button>
+                </div>
+                
+                <!-- Сообщения -->
+                <div id="registerMessage" class="message" aria-live="polite"></div>
+                
+                <!-- Прогресс пароля -->
+                <div class="password-strength" id="passwordStrength">
+                    <div class="strength-bar">
+                        <div class="strength-fill" id="strengthFill"></div>
+                    </div>
+                    <div class="strength-text" id="strengthText">Слабый</div>
+                </div>
+                
+                <!-- Ссылки -->
+                <div class="form-links">
+                    <a href="login_form.html" class="form-link">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <span>Уже есть аккаунт? Войдите</span>
+                    </a>
+                    <a href="../index.html" class="form-link">
+                        <i class="fas fa-home"></i>
+                        <span>Вернуться на главную</span>
+                    </a>
+                </div>
+            </form>
+            
+            <!-- Переключатель темы -->
+            <div class="theme-section">
+                <button id="themeToggle" class="btn theme-btn">
+                    <span class="theme-icon">🌙</span>
+                    <span class="theme-text">Тёмная тема</span>
+                </button>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Скрипты -->
+    <script src="../js/theme.js"></script>
+    <script src="../js/animations.js"></script>
+    <script src="../js/auth.js"></script>
+    
+    <!-- Дополнительный скрипт для проверки пароля -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('📝 Страница регистрации загружена');
+            
+            // Фокус на поле имени
+            setTimeout(() => {
+                const nameInput = document.getElementById('registerName');
+                if (nameInput) {
+                    nameInput.focus();
+                }
+            }, 300);
+            
+            // Настройка переключателей пароля
+            const toggleButtons = document.querySelectorAll('.toggle-password');
+            
+            toggleButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const targetId = this.getAttribute('data-target');
+                    const passwordInput = document.getElementById(targetId);
+                    
+                    if (passwordInput) {
+                        if (passwordInput.type === 'password') {
+                            passwordInput.type = 'text';
+                            this.innerHTML = '<i class="fas fa-eye-slash"></i>';
+                            this.setAttribute('aria-label', 'Скрыть пароль');
+                        } else {
+                            passwordInput.type = 'password';
+                            this.innerHTML = '<i class="fas fa-eye"></i>';
+                            this.setAttribute('aria-label', 'Показать пароль');
+                        }
+                    }
+                });
+            });
+            
+            // Проверка сложности пароля
+            const passwordInput = document.getElementById('registerPassword');
+            const confirmInput = document.getElementById('confirmPassword');
+            const strengthFill = document.getElementById('strengthFill');
+            const strengthText = document.getElementById('strengthText');
+            const passwordMatch = document.getElementById('passwordMatch');
+            const hintItems = document.querySelectorAll('.hint-item');
+            
+            if (passwordInput) {
+                passwordInput.addEventListener('input', function() {
+                    const password = this.value;
+                    let strength = 0;
+                    
+                    // Проверка длины
+                    if (password.length >= 6) {
+                        strength += 1;
+                        updateHint('length', true);
+                    } else {
+                        updateHint('length', false);
+                    }
+                    
+                    // Проверка заглавной буквы
+                    if (/[A-ZА-Я]/.test(password)) {
+                        strength += 1;
+                        updateHint('uppercase', true);
+                    } else {
+                        updateHint('uppercase', false);
+                    }
+                    
+                    // Проверка цифры
+                    if (/\d/.test(password)) {
+                        strength += 1;
+                        updateHint('number', true);
+                    } else {
+                        updateHint('number', false);
+                    }
+                    
+                    // Обновление индикатора силы
+                    updateStrengthIndicator(strength);
+                });
+            }
+            
+            // Проверка совпадения паролей
+            if (confirmInput && passwordInput) {
+                confirmInput.addEventListener('input', function() {
+                    const password = passwordInput.value;
+                    const confirm = this.value;
+                    
+                    if (confirm.length > 0) {
+                        if (password === confirm) {
+                            passwordMatch.innerHTML = '<i class="fas fa-check"></i><span>Пароли совпадают</span>';
+                            passwordMatch.style.color = 'var(--accent-success)';
+                        } else {
+                            passwordMatch.innerHTML = '<i class="fas fa-times"></i><span>Пароли не совпадают</span>';
+                            passwordMatch.style.color = 'var(--accent-error)';
+                        }
+                        passwordMatch.style.opacity = '1';
+                    } else {
+                        passwordMatch.style.opacity = '0';
+                    }
+                });
+            }
+            
+            // Функция обновления подсказок
+            function updateHint(rule, isValid) {
+                const hintItem = document.querySelector(`.hint-item[data-rule="${rule}"]`);
+                if (hintItem) {
+                    if (isValid) {
+                        hintItem.style.color = 'var(--accent-success)';
+                        hintItem.innerHTML = '✓ ' + hintItem.textContent.substring(2);
+                    } else {
+                        hintItem.style.color = 'var(--accent-error)';
+                        hintItem.innerHTML = '✗ ' + hintItem.textContent.substring(2);
+                    }
+                }
+            }
+            
+            // Функция обновления индикатора силы
+            function updateStrengthIndicator(strength) {
+                if (!strengthFill || !strengthText) return;
+                
+                let percentage = 0;
+                let text = '';
+                let color = '';
+                
+                switch(strength) {
+                    case 0:
+                        percentage = 10;
+                        text = 'Очень слабый';
+                        color = '#ff6b6b';
+                        break;
+                    case 1:
+                        percentage = 30;
+                        text = 'Слабый';
+                        color = '#ffa726';
+                        break;
+                    case 2:
+                        percentage = 60;
+                        text = 'Средний';
+                        color = '#fdd835';
+                        break;
+                    case 3:
+                        percentage = 100;
+                        text = 'Сильный';
+                        color = '#23d5ab';
+                        break;
+                }
+                
+                strengthFill.style.width = percentage + '%';
+                strengthFill.style.background = color;
+                strengthText.textContent = text;
+                strengthText.style.color = color;
+            }
+        });
+    </script>
+    <script src="../js/theme.js"></script>
+    <script src="../js/animations.js"></script>
+</body>
+</html>
